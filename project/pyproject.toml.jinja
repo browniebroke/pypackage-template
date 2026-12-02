@@ -133,6 +133,7 @@ lint.per-file-ignores."tests/**/*" = [
 lint.isort.known-first-party = [ "{{ package_name }}", "tests" ]
 
 [tool.pyproject-fmt]
+keep_full_version = true
 max_supported_python = "3.15"
 {%- if is_django_package  %}
 
