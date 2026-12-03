@@ -49,16 +49,6 @@ repos:
     rev: v2.4.3
     hooks:
       - id: codespell
-{%- if is_django_package  %}
-  - repo: local
-    hooks:
-      - id: local-mypy
-        name: mypy check
-        entry: uv run mypy src
-        require_serial: true
-        language: system
-        pass_filenames: false
-{%- else  %}
   - repo: local
     hooks:
       - id: local-ty
@@ -67,4 +57,3 @@ repos:
         require_serial: true
         language: system
         pass_filenames: false
-{%- endif  %}

@@ -305,15 +305,16 @@ def test_django_package_yes(
             "django61 = [",
             "django60 = [",
             "django52 = [",
-            "[tool.mypy]",
-            'plugins = [ "mypy_django_plugin.main" ]',
+            '"django-types"',
+            '"ty"',
+            "[tool.ty]",
         ],
-        unexpect_strs=["[tool.ty]"],
+        unexpect_strs=["[tool.mypy]", "django-stubs", "mypy"],
     )
     _check_file_contents(
         dst_path / ".pre-commit-config.yaml",
-        expected_strs=["uv run mypy src"],
-        unexpect_strs=["uv run ty check"],
+        expected_strs=["uv run ty check"],
+        unexpect_strs=["mypy"],
     )
     _check_file_contents(
         dst_path / "manage.py",
@@ -451,13 +452,12 @@ def test_django_package_no(
             '"Framework :: Django :: 6.1",',
             '"django>=5.2"',
             "pytest-django",
-            "[tool.mypy]",
+            "django-types",
         ],
     )
     _check_file_contents(
         dst_path / ".pre-commit-config.yaml",
         expected_strs=["uv run ty check"],
-        unexpect_strs=["uv run mypy src"],
     )
     _check_file_contents(
         dst_path / ".github" / "ISSUE_TEMPLATE" / "1-bug-report.yml",
