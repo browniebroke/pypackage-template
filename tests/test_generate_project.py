@@ -305,11 +305,11 @@ def test_django_package_yes(
             "django61 = [",
             "django60 = [",
             "django52 = [",
-            '"django-types"',
-            '"ty"',
+            '"django-stubs>=6.1.3"',
+            '"ty>=1.3.0"',
             "[tool.ty]",
         ],
-        unexpect_strs=["[tool.mypy]", "django-stubs", "mypy"],
+        unexpect_strs=["[tool.mypy]", "django-types", "mypy"],
     )
     _check_file_contents(
         dst_path / ".pre-commit-config.yaml",
@@ -452,7 +452,7 @@ def test_django_package_no(
             '"Framework :: Django :: 6.1",',
             '"django>=5.2"',
             "pytest-django",
-            "django-types",
+            "django-stubs",
         ],
     )
     _check_file_contents(
