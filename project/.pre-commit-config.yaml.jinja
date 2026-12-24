@@ -39,6 +39,12 @@ repos:
     rev: v0.84.0
     hooks:
       - id: oxfmt
+{%- if is_django_package %}
+  - repo: https://github.com/adamchainz/django-upgrade
+    rev: "1.33.0"
+    hooks:
+      - id: django-upgrade
+{%- endif %}
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.17.8
     hooks:
