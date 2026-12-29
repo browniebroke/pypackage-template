@@ -78,7 +78,7 @@ jobs:
       - run: uv run pytest
         shell: bash{% endraw %}
 {%- endif  %}{% raw %}
-      - uses: codecov/codecov-action@v7.1.1
+      - uses: codecov/codecov-action@v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
 
