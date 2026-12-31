@@ -9,7 +9,7 @@ ci:
 
 repos:
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.21.1
+    rev: v4.21.3
     hooks:
       - id: commitizen
         stages: [commit-msg]
@@ -36,7 +36,7 @@ repos:
     hooks:
       - id: uv-lock
   - repo: https://github.com/oxc-project/mirrors-oxfmt
-    rev: v0.84.0
+    rev: v0.85.0
     hooks:
       - id: oxfmt
 {%- if is_django_package %}
